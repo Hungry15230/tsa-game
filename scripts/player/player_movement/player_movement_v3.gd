@@ -15,6 +15,7 @@ extends CharacterBody2D
 
 @export_group("Jumping")
 @export var jump_strength := 300.0
+@export var launch_strength := 900.0
 
 var gravity_direction := Vector2.DOWN
 var gravity_fields: Array[Area2D] = []
@@ -97,6 +98,10 @@ func _physics_process(delta: float) -> void:
 		# Jump!
 		if Input.is_action_just_pressed("game_jump"):
 			velocity += -gravity_direction * jump_strength
+		
+		# Launch player
+		if Input.is_action_just_pressed("game_launch_player"):
+			velocity += -gravity_direction * launch_strength
 		
 	else: # Air time
 		if input_direction != 0:
