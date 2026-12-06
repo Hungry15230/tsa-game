@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://54kfxhajsjem"
-path="res://.godot/imported/Straight.png-6607a6c872975d860771a1db9301cd31.ctex"
+uid="uid://0eartk67nlar"
+path="res://.godot/imported/Edge_1.png-6dfc3fda080170623d3eb693f0956f71.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/asteroid_tileset/Straight.png"
-dest_files=["res://.godot/imported/Straight.png-6607a6c872975d860771a1db9301cd31.ctex"]
+source_file="res://resources/asteroid/Edge_1.png"
+dest_files=["res://.godot/imported/Edge_1.png-6dfc3fda080170623d3eb693f0956f71.ctex"]
 
 [params]
 

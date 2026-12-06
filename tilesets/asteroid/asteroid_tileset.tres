@@ -1,6 +1,6 @@
 [gd_resource type="TileSet" format=3 uid="uid://b5fj65mrnpg5o"]
 
-[ext_resource type="Texture2D" uid="uid://c5qurwjq1q0mw" path="res://resources/asteroid_tileset/asteroid_tileset.png" id="1_x4rd8"]
+[ext_resource type="Texture2D" uid="uid://c5qurwjq1q0mw" path="res://tilesets/asteroid/asteroid_tileset.png" id="1_x4rd8"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_x4rd8"]
 

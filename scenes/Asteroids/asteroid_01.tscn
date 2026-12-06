@@ -1,13 +1,13 @@
 [gd_scene format=4 uid="uid://s8j3uuu8a1at"]
 
-[ext_resource type="TileSet" uid="uid://b5fj65mrnpg5o" path="res://resources/asteroid_tileset/asteroid_tileset.tres" id="1_o5qli"]
+[ext_resource type="TileSet" uid="uid://b5fj65mrnpg5o" path="res://tilesets/asteroid/asteroid_tileset.tres" id="1_s1w4f"]
 
 [node name="Asteroid_01" type="Node2D" unique_id=1759707247]
 
 [node name="Tiles" type="TileMapLayer" parent="." unique_id=997810977]
 texture_filter = 1
 tile_map_data = PackedByteArray("AAD9/wAADQABAAIAAGD+////DQABAAAAAAD+/wAADQABAAEAAGD+/wEADQABAAAAAGD///7/DQABAAAAAAD/////DQAAAAEAAAD//wAADQAAAAAAAAD//wEADQACAAEAADAAAP3/DQABAAIAAAAAAP7/DQABAAEAAAAAAP//DQAAAAAAAAAAAAAADQAAAAEAADAAAAEADQABAAAAADABAP7/DQABAAAAAFABAP//DQACAAEAAFABAAAADQABAAAAADA=")
-tile_set = ExtResource("1_o5qli")
+tile_set = ExtResource("1_s1w4f")
 
 [node name="GravitationalField" type="Area2D" parent="." unique_id=2075375400]
 gravity_space_override = 3
