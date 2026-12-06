@@ -8,4 +8,4 @@
 [node name="Asteroid_01" parent="." unique_id=1759707247 instance=ExtResource("1_32lhk")]
 
 [node name="Player" parent="." unique_id=832273500 instance=ExtResource("2_7g83o")]
-position = Vector2(-46, -49)
+position = Vector2(40, -160)

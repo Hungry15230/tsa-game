@@ -2,6 +2,9 @@ extends CharacterBody2D
 
 @export var rotation_speed := 5.0
 @export var gravity_strength := 600.0
+# so char doesn't slide willy nilly
+@export var ground_friction := 12.0
+@export var air_friction := 1.0
 
 var gravity_direction := Vector2.DOWN
 var gravity_fields: Array[Area2D] = []
@@ -66,5 +69,23 @@ func _physics_process(delta: float) -> void:
 	
 	# lerp again. This time interpolates angles from rotation to target-angle
 	rotation = lerp_angle(rotation, target_angle, 1.0 - exp(-rotation_speed*delta)) # lerp lerp lerp
+	
+	
+	# Stop da slip n slide
+	# finds movement along the surface
+	var tangent = Vector2(-gravity_direction.y, gravity_direction.x)
+	
+	# apply friction
+	var friction = ground_friction if is_on_floor() else air_friction
+	
+	var tangent_velocity = velocity.dot(tangent)
+	# Make the tan vel approach zero at speed of fric * delta * 100
+	tangent_velocity = move_toward(tangent_velocity, 0.0, friction * delta * 100.0)
+	
+	# Preserve velocity toward/away from surface
+	var gravity_velocity = gravity_direction * velocity.dot(gravity_direction)
+	
+	# Final vel calcultation
+	velocity = gravity_velocity + tangent * tangent_velocity
 	
 	move_and_slide() # cha cha real smooth
