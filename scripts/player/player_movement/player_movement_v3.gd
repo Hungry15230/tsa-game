@@ -1,10 +1,20 @@
 extends CharacterBody2D
 
+@export_group("Gravity")
 @export var rotation_speed := 5.0
 @export var gravity_strength := 600.0
+
+@export_group("Movement")
+@export var move_speed := 150.0
 # so char doesn't slide willy nilly
+@export var ground_acceleration := 900.0
+@export var ground_deceleration := 1200.0
 @export var ground_friction := 12.0
+@export var air_acceleration := 300.0
 @export var air_friction := 1.0
+
+@export_group("Jumping")
+@export var jump_strength := 300.0
 
 var gravity_direction := Vector2.DOWN
 var gravity_fields: Array[Area2D] = []
@@ -57,11 +67,48 @@ func _physics_process(delta: float) -> void:
 		# lerp interpolates grav dir and dir, using the weight to determine by how much.
 		gravity_direction = gravity_direction.lerp(direction, 1.0 - exp(-rotation_speed * delta)).normalized()
 		
+	# Keep up dir updated as opposite of grav
+	up_direction = -gravity_direction
+	
 	# Jarvis, apply gravity
 	velocity += gravity_direction * gravity_strength * delta
 	
-	# Keep up dir updated as opposite of grav
-	up_direction = -gravity_direction
+	# Stop da slip n slide
+	# finds movement dir along the *relative* surface
+	var tangent = Vector2(gravity_direction.y, -gravity_direction.x)
+	
+	# Horizontal input
+	var input_direction = Input.get_axis("game_left", "game_right")
+	
+	# Velocitry along *relative* surface
+	var tangent_velocity = velocity.dot(tangent)
+	
+	# movement whilst on da ground (that's called floor)
+	if is_on_floor():
+		# vel to approach
+		var target_velocity = input_direction * move_speed
+		
+		if input_direction != 0:
+			# make vel on surface approach the target vel
+			tangent_velocity = move_toward(tangent_velocity, target_velocity, ground_acceleration * delta)
+		else:
+			tangent_velocity = move_toward(tangent_velocity, 0.0, ground_deceleration * delta)
+		
+		# Jump!
+		if Input.is_action_just_pressed("game_jump"):
+			velocity += -gravity_direction * jump_strength
+		
+	else: # Air time
+		if input_direction != 0:
+			tangent_velocity = move_toward(tangent_velocity, input_direction * move_speed, air_acceleration * delta)
+		else:
+			tangent_velocity = move_toward(tangent_velocity, 0.0, air_friction * delta * 100.0)
+	
+	# Preserve velocity toward/away from surface
+	var gravity_velocity = gravity_direction * velocity.dot(gravity_direction)
+	
+	# Final vel calcultation
+	velocity = gravity_velocity + tangent * tangent_velocity
 	
 	# Make sure the player is facing the grav dir so it is smooth
 	# Target angle is gotten from the angle where grav is pointing
@@ -69,23 +116,5 @@ func _physics_process(delta: float) -> void:
 	
 	# lerp again. This time interpolates angles from rotation to target-angle
 	rotation = lerp_angle(rotation, target_angle, 1.0 - exp(-rotation_speed*delta)) # lerp lerp lerp
-	
-	
-	# Stop da slip n slide
-	# finds movement along the surface
-	var tangent = Vector2(-gravity_direction.y, gravity_direction.x)
-	
-	# apply friction
-	var friction = ground_friction if is_on_floor() else air_friction
-	
-	var tangent_velocity = velocity.dot(tangent)
-	# Make the tan vel approach zero at speed of fric * delta * 100
-	tangent_velocity = move_toward(tangent_velocity, 0.0, friction * delta * 100.0)
-	
-	# Preserve velocity toward/away from surface
-	var gravity_velocity = gravity_direction * velocity.dot(gravity_direction)
-	
-	# Final vel calcultation
-	velocity = gravity_velocity + tangent * tangent_velocity
 	
 	move_and_slide() # cha cha real smooth
