@@ -15,7 +15,7 @@ extends CharacterBody2D
 
 @export_group("Jumping")
 @export var jump_strength := 300.0
-@export var launch_strength := 900.0
+@export var launch_strength := 500.0
 
 var gravity_direction := Vector2.DOWN
 var gravity_fields: Array[Area2D] = []
@@ -29,8 +29,11 @@ func add_gravity_field(field: Area2D) -> void:
 func remove_gravity_field(field: Area2D) -> void:
 	gravity_fields.erase(field)
 
+
+
 # physics time!!! waow
 func _physics_process(delta: float) -> void:
+	
 	# Gets the nearest asteroid that the player is currently in the field of
 	if not gravity_fields.is_empty():
 		# preps vars
@@ -55,8 +58,7 @@ func _physics_process(delta: float) -> void:
 		# if it actually finds one, set it as current
 		if nearest_field != null:
 			active_gravity_field = nearest_field
-	
-	
+	# Gets gravity dir relative to current asteroid
 	if is_instance_valid(active_gravity_field): # double checks it still exists
 		# get center of current asteroid object
 		var center = active_gravity_field.get_parent().global_position
@@ -71,6 +73,12 @@ func _physics_process(delta: float) -> void:
 	# Keep up dir updated as opposite of grav
 	up_direction = -gravity_direction
 	
+	# If it doesn't have any active fields, no gravity
+	if gravity_fields:
+		gravity_strength = active_gravity_field.gravity
+	else:
+		gravity_strength = 0
+	
 	# Jarvis, apply gravity
 	velocity += gravity_direction * gravity_strength * delta
 	
@@ -81,7 +89,7 @@ func _physics_process(delta: float) -> void:
 	# Horizontal input
 	var input_direction = Input.get_axis("game_left", "game_right")
 	
-	# Velocitry along *relative* surface
+	# Velocity along *relative* surface
 	var tangent_velocity = velocity.dot(tangent)
 	
 	# movement whilst on da ground (that's called floor)
@@ -108,12 +116,20 @@ func _physics_process(delta: float) -> void:
 			tangent_velocity = move_toward(tangent_velocity, input_direction * move_speed, air_acceleration * delta)
 		else:
 			tangent_velocity = move_toward(tangent_velocity, 0.0, air_friction * delta * 100.0)
+		
 	
 	# Preserve velocity toward/away from surface
 	var gravity_velocity = gravity_direction * velocity.dot(gravity_direction)
 	
 	# Final vel calcultation
 	velocity = gravity_velocity + tangent * tangent_velocity
+	"""
+	print("gravity_velocity: ", gravity_velocity)
+	print("gravity_direction: ", gravity_direction)
+	print("velocity: ", velocity)
+	print("tangent: ", tangent)
+	print("tangent_velocity: ", tangent_velocity)
+	"""
 	
 	# Make sure the player is facing the grav dir so it is smooth
 	# Target angle is gotten from the angle where grav is pointing

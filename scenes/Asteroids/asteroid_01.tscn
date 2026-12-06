@@ -14,6 +14,7 @@ tile_set = ExtResource("1_s1w4f")
 gravity_space_override = 3
 gravity_point = true
 gravity_point_unit_distance = 80.0
+gravity = 600.0
 script = ExtResource("2_nxtu2")
 
 [node name="Field" type="CollisionPolygon2D" parent="GravitationalField" unique_id=640345806]
