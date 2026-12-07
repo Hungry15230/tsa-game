@@ -1,14 +1,10 @@
 [gd_scene format=4 uid="uid://s8j3uuu8a1at"]
 
 [ext_resource type="TileSet" uid="uid://b5fj65mrnpg5o" path="res://tilesets/asteroid/asteroid_tileset.tres" id="1_s1w4f"]
+[ext_resource type="Script" uid="uid://0bijup7x28mt" path="res://scripts/draw_field_bounds.gd" id="2_3e173"]
 [ext_resource type="Script" uid="uid://boh32bndhoo5f" path="res://scripts/gravitational_field.gd" id="2_nxtu2"]
 
 [node name="Asteroid_01" type="Node2D" unique_id=1759707247]
-
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=997810977]
-texture_filter = 1
-tile_map_data = PackedByteArray("AAD9/wAADQABAAIAAGD+////DQABAAAAAAD+/wAADQABAAEAAGD+/wEADQABAAAAAGD///7/DQABAAAAAAD/////DQAAAAEAAAD//wAADQAAAAAAAAD//wEADQACAAEAADAAAP3/DQABAAIAAAAAAP7/DQABAAEAAAAAAP//DQAAAAAAAAAAAAAADQAAAAEAADAAAAEADQABAAAAADABAP7/DQABAAAAAFABAP//DQACAAEAAFABAAAADQABAAAAADA=")
-tile_set = ExtResource("1_s1w4f")
 
 [node name="GravitationalField" type="Area2D" parent="." unique_id=2075375400]
 gravity_space_override = 3
@@ -19,3 +15,16 @@ script = ExtResource("2_nxtu2")
 
 [node name="Field" type="CollisionPolygon2D" parent="GravitationalField" unique_id=640345806]
 polygon = PackedVector2Array(-214, 2, -192, 101, -117, 162, 92, 165, 177, 116, 203, 22, 189, -59, 155, -142, 92, -172, -15, -180, -106, -165, -186, -85)
+
+[node name="FieldBorder" type="Line2D" parent="GravitationalField" unique_id=947417795]
+closed = true
+default_color = Color(0.32368657, 0.1384578, 0.48459166, 1)
+script = ExtResource("2_3e173")
+
+[node name="FieldFill" type="Polygon2D" parent="GravitationalField" unique_id=1721289082]
+color = Color(0.48071545, 0.2301934, 0.70025486, 1)
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=997810977]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAD9/wAADQABAAIAAGD+////DQABAAAAAAD+/wAADQABAAEAAGD+/wEADQABAAAAAGD///7/DQABAAAAAAD/////DQAAAAEAAAD//wAADQAAAAAAAAD//wEADQACAAEAADAAAP3/DQABAAIAAAAAAP7/DQABAAEAAAAAAP//DQAAAAAAAAAAAAAADQAAAAEAADAAAAEADQABAAAAADABAP7/DQABAAAAAFABAP//DQACAAEAAFABAAAADQABAAAAADA=")
+tile_set = ExtResource("1_s1w4f")
