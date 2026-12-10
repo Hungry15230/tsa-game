@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://s8j3uuu8a1at"]
 
 [ext_resource type="TileSet" uid="uid://b5fj65mrnpg5o" path="res://tilesets/asteroid/asteroid_tileset.tres" id="1_s1w4f"]
-[ext_resource type="Script" uid="uid://0bijup7x28mt" path="res://scripts/draw_field_bounds.gd" id="2_3e173"]
-[ext_resource type="Script" uid="uid://boh32bndhoo5f" path="res://scripts/gravitational_field.gd" id="2_nxtu2"]
+[ext_resource type="Script" uid="uid://0bijup7x28mt" path="res://scripts/asteroids/draw_field_bounds.gd" id="2_3e173"]
+[ext_resource type="Script" uid="uid://boh32bndhoo5f" path="res://scripts/asteroids/gravitational_field.gd" id="2_nxtu2"]
 
 [node name="Asteroid_01" type="Node2D" unique_id=1759707247]
 
