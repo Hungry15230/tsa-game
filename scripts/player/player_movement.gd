@@ -11,9 +11,8 @@ var active_gravity_field: Area2D
 @export var move_speed := 150.0
 @export var ground_acceleration := 900.0
 @export var ground_deceleration := 1200.0
-@export var ground_friction := 12.0
 @export var air_acceleration := 300.0
-@export var air_friction := 1.0
+@export var air_deceleration := 1.0
 
 @export_group("Jumping")
 @export var jump_strength := 300.0
@@ -128,7 +127,7 @@ func handle_friction(input_direction: float, tangent_velocity: float, delta: flo
 		if input_direction != 0:
 			tangent_velocity = move_toward(tangent_velocity, input_direction * move_speed, air_acceleration * delta)
 		else:
-			tangent_velocity = move_toward(tangent_velocity, 0.0, air_friction * delta * 100.0)
+			tangent_velocity = move_toward(tangent_velocity, 0.0, air_deceleration * delta * 100.0)
 	return tangent_velocity
 
 func handle_player_rotation(delta: float) -> void:
