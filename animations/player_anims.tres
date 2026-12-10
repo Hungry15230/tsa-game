@@ -69,7 +69,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3eehe")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"idle",
 "speed": 3.0
 }, {
@@ -89,9 +89,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_terfd")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"jump",
-"speed": 5.0
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -103,7 +103,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hmrd0")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"walk",
 "speed": 5.0
 }]

@@ -9,7 +9,6 @@ var active_gravity_field: Area2D
 
 @export_group("Movement")
 @export var move_speed := 150.0
-# so char doesn't slide willy nilly
 @export var ground_acceleration := 900.0
 @export var ground_deceleration := 1200.0
 @export var ground_friction := 12.0
@@ -26,15 +25,35 @@ var active_gravity_field: Area2D
 @export var camera: Camera2D
 
 
-func play_animation(type: String) -> void:
-	sprite.play(type)
+var current_frame = 0
+var current_progress = 0
 
+func _ready() -> void:
+	sprite.animation_finished.connect(_on_animation_finish)
+
+func _on_animation_finish() -> void:
+	if sprite.animation == "jump":
+		sprite.play("idle")
+		sprite.set_frame_and_progress(current_frame, current_progress)
+	elif sprite.animation == "walk":
+		sprite.play("idle")
+		sprite.set_frame_and_progress(current_frame, current_progress)
+	
 func add_gravity_field(field: Area2D) -> void:
 	if not gravity_fields.has(field):
 		gravity_fields.append(field)
 
-func remove_gravity_field(field: Area2D) -> void:
-	gravity_fields.erase(field)
+func calculate_gravity(delta: float) -> void:
+	get_nearest_gravity_field()
+	get_gravity_direction(delta)
+	# Keep up dir updated as opposite of grav
+	up_direction = -gravity_direction
+	
+	# If it doesn't have any active fields, no gravity
+	if gravity_fields:
+		gravity_strength = active_gravity_field.gravity
+	else:
+		gravity_strength = 0
 
 func get_nearest_gravity_field() -> void:
 	# Gets the nearest asteroid that the player is currently in the field of
@@ -76,29 +95,21 @@ func get_gravity_direction(delta: float) -> void:
 		gravity_direction = gravity_direction.lerp(direction, 1.0 - exp(-rotation_speed * delta)).normalized()
 		# Makes sure its smooth because it changes dir based on delta
 
-func calculate_gravity(delta: float) -> void:
-	get_nearest_gravity_field()
-	get_gravity_direction(delta)
-	# Keep up dir updated as opposite of grav
-	up_direction = -gravity_direction
-	
-	# If it doesn't have any active fields, no gravity
-	if gravity_fields:
-		gravity_strength = active_gravity_field.gravity
-	else:
-		gravity_strength = 0
-
 func handle_jump() -> void:
 	if Input.is_action_just_pressed("game_jump"):
 		velocity += -gravity_direction * jump_strength
-		sprite.play("jump")
+		handle_animation("jump")
 
 	# Launch player
 	if Input.is_action_just_pressed("game_launch_player"):
 		velocity += -gravity_direction * launch_strength
 
-func handle_friction(input_direction: float, tangent_velocity: float, delta: float) -> void:
-	
+func handle_animation(type: String) -> void:
+	current_frame = sprite.frame
+	current_progress = sprite.frame_progress
+	sprite.play(type)
+
+func handle_friction(input_direction: float, tangent_velocity: float, delta: float) -> float:
 	# movement whilst on da ground (that's called floor)
 	if is_on_floor():
 		# vel to approach
@@ -118,6 +129,7 @@ func handle_friction(input_direction: float, tangent_velocity: float, delta: flo
 			tangent_velocity = move_toward(tangent_velocity, input_direction * move_speed, air_acceleration * delta)
 		else:
 			tangent_velocity = move_toward(tangent_velocity, 0.0, air_friction * delta * 100.0)
+	return tangent_velocity
 
 func handle_player_rotation(delta: float) -> void:
 	# Make sure the player is facing the grav dir so it is smooth
@@ -127,29 +139,31 @@ func handle_player_rotation(delta: float) -> void:
 	# lerp again. This time interpolates angles from rotation to target-angle
 	rotation = lerp_angle(rotation, target_angle, 1.0 - exp(-rotation_speed*delta)) # lerp lerp lerp
 
-# physics time!!! waow
+func remove_gravity_field(field: Area2D) -> void:
+	gravity_fields.erase(field)
+
 func _physics_process(delta: float) -> void:
+	calculate_gravity(delta)
 	var input_direction := Input.get_axis("game_left", "game_right")
 	
-	calculate_gravity(delta)
+	if input_direction and is_on_floor():
+		handle_animation("walk")
 	
 	# Jarvis, apply gravity
 	velocity += gravity_direction * gravity_strength * delta
 	
-	# Stop da slip n slide
-	# finds movement dir along the *relative* surface
+	# Finds movement dir along the *relative* surface
 	var tangent = Vector2(gravity_direction.y, -gravity_direction.x)
 	# Velocity along *relative* surface
 	var tangent_velocity = velocity.dot(tangent)
-	
-	handle_friction(input_direction, tangent_velocity, delta)
-		
+	tangent_velocity = handle_friction(input_direction, tangent_velocity, delta)
 	# Gives the direction magnitude and so voila, velocity
 	var gravity_velocity = gravity_direction * velocity.dot(gravity_direction)
 	
 	# Final velocity calcultation
 	velocity = gravity_velocity + tangent * tangent_velocity
 	
-	handle_player_rotation(delta)
 	
 	move_and_slide() # cha cha real smooth
+	
+	handle_player_rotation(delta)
