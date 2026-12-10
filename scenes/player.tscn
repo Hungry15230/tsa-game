@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://lg03c5g7iawu"]
 
 [ext_resource type="SpriteFrames" uid="uid://by4n5tvwhul5u" path="res://animations/player_anims.tres" id="1_3vyb7"]
-[ext_resource type="Script" uid="uid://ch5td6tmdip88" path="res://scripts/player/player_movement/player_movement_v3.gd" id="1_qhqgy"]
+[ext_resource type="Script" uid="uid://ch5td6tmdip88" path="res://scripts/player/player_movement/player_movement.gd" id="1_qhqgy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qhqgy"]
 height = 26.0
