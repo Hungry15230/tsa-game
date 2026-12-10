@@ -2,25 +2,22 @@
 
 [ext_resource type="SpriteFrames" uid="uid://by4n5tvwhul5u" path="res://animations/player_anims.tres" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://ch5td6tmdip88" path="res://scripts/player/player_movement/player_movement_v3.gd" id="1_qhqgy"]
-[ext_resource type="Script" uid="uid://bgpqg5l0o4is2" path="res://scripts/player/player_camera_2d.gd" id="3_dqkch"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qhqgy"]
 height = 26.0
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1229040368]
+[node name="Player" type="CharacterBody2D" unique_id=1229040368]
 script = ExtResource("1_qhqgy")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1051685448]
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1051685448]
 sprite_frames = ExtResource("1_3vyb7")
 animation = &"idle"
 frame = 1
 frame_progress = 0.6228564
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1171860539]
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1171860539]
 position = Vector2(0, 2)
 shape = SubResource("CapsuleShape2D_qhqgy")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1579237936 node_paths=PackedStringArray("target")]
+[node name="Camera" type="Camera2D" parent="." unique_id=1579237936]
 ignore_rotation = false
-script = ExtResource("3_dqkch")
-target = NodePath("..")
