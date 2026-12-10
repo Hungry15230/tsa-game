@@ -17,19 +17,22 @@ extends CharacterBody2D
 @export var jump_strength := 300.0
 @export var launch_strength := 500.0
 
+@export_group("Character")
+@export var sprite: AnimatedSprite2D
+@export var hitbox: CollisionShape2D
+@export var camera: Camera2D
+
 var gravity_direction := Vector2.DOWN
 var gravity_fields: Array[Area2D] = []
 var active_gravity_field: Area2D
 
-# self explanatory I say as I look back later at the unimaginable horrors
+# Self explanatory I say as I look back later at the unimaginable horrors
 func add_gravity_field(field: Area2D) -> void:
 	if not gravity_fields.has(field):
 		gravity_fields.append(field)
 # Really these are simple. Right?
 func remove_gravity_field(field: Area2D) -> void:
 	gravity_fields.erase(field)
-
-
 
 # physics time!!! waow
 func _physics_process(delta: float) -> void:
@@ -106,6 +109,7 @@ func _physics_process(delta: float) -> void:
 		# Jump!
 		if Input.is_action_just_pressed("game_jump"):
 			velocity += -gravity_direction * jump_strength
+			sprite.play("jump")
 		
 		# Launch player
 		if Input.is_action_just_pressed("game_launch_player"):

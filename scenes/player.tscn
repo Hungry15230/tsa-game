@@ -6,12 +6,16 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qhqgy"]
 height = 26.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1229040368]
+[node name="Player" type="CharacterBody2D" unique_id=1229040368 node_paths=PackedStringArray("sprite", "hitbox", "camera")]
 script = ExtResource("1_qhqgy")
+sprite = NodePath("Sprite")
+hitbox = NodePath("Hitbox")
+camera = NodePath("Camera")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1051685448]
 sprite_frames = ExtResource("1_3vyb7")
 animation = &"idle"
+autoplay = "idle"
 frame = 1
 frame_progress = 0.6228564
 
