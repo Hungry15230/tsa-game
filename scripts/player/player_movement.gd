@@ -25,6 +25,8 @@ var active_gravity_field: Area2D
 
 var current_frame = 0
 var current_progress = 0
+var launching := false
+var has_left_floor := false
 
 enum state
 {
@@ -40,10 +42,19 @@ func _ready() -> void:
 	sprite.animation_finished.connect(_on_animation_finish)
 
 func _on_animation_finish() -> void:
+	# print("Animation finished: ", sprite.animation)
+	
 	if sprite.animation == "jump":
-		velocity += -gravity_direction * jump_strength
-		sprite.play("float")
+		# print("Jump finished")
+		
+		if launching: velocity += -gravity_direction * launch_strength
+		else: velocity += -gravity_direction * jump_strength
+		
+		launching = false
 		current_state = state.FLOATING
+		# print("State changed to floating")
+		
+		sprite.play("float")
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("game_jump"):
@@ -54,9 +65,17 @@ func _input(event: InputEvent) -> void:
 
 func jump() -> void:
 	current_state = state.JUMPING
+	has_left_floor = false
+	sprite.play("jump")
+
+func launch() -> void:
+	launching = true
+	current_state = state.JUMPING
 	sprite.play("jump")
 
 func update_animation() -> void:
+	# print("Current state: ", state.keys()[current_state], " | Animation: ", sprite.animation)
+	
 	match current_state:
 		state.IDLE:
 			sprite.play("idle")
@@ -162,11 +181,12 @@ func _physics_process(delta: float) -> void:
 	
 	var input_direction := Input.get_axis("game_left", "game_right")
 	
-	if not current_state in [state.JUMPING]:
-		if is_on_floor() and input_direction:
-			current_state = state.WALKING
-		elif is_on_floor() and not input_direction:
-			current_state = state.IDLE
+	if current_state != state.JUMPING:
+		if is_on_floor() and (current_state != state.FLOATING or has_left_floor):
+			if input_direction != 0:
+				current_state = state.WALKING
+			else:
+				current_state = state.IDLE
 	
 	# Jarvis, apply gravity
 	velocity += gravity_direction * gravity_strength * delta
@@ -184,5 +204,8 @@ func _physics_process(delta: float) -> void:
 	
 	
 	move_and_slide() # cha cha real smooth
+	
+	if current_state == state.FLOATING and not is_on_floor():
+		has_left_floor = true
 	
 	handle_player_rotation(delta)
