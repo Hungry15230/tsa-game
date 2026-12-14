@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c6kjpxq47hter"]
+
+[ext_resource type="PackedScene" uid="uid://d4f8fa0owtful" path="res://scenes/GravField.tscn" id="1_igem5"]
+[ext_resource type="TileSet" uid="uid://b5fj65mrnpg5o" path="res://tilesets/asteroid/asteroid_tileset.tres" id="2_bbcpu"]
+
+[node name="Asteroid_01" type="Node2D" unique_id=1759707247]
+
+[node name="GravitationalField" parent="." unique_id=796525996 instance=ExtResource("1_igem5")]
+
+[node name="Field" parent="GravitationalField" index="0" unique_id=1215492627]
+polygon = PackedVector2Array(-93, -32, -93, 26, -56, 52, -20, 102, 22, 102, 56, 54, 94, 37, 95, -30, 60, -56, 38, -116, -32, -116, -62, -59)
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=997810977]
+texture_filter = 1
+position = Vector2(-16, 16)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 255, 255, 13, 0, 2, 0, 2, 0, 0, 0, 0, 0, 254, 255, 13, 0, 1, 0, 2, 0, 0, 0, 1, 0, 255, 255, 13, 0, 1, 0, 2, 0, 0, 80, 0, 0, 0, 0, 13, 0, 1, 0, 2, 0, 0, 48, 255, 255, 255, 255, 13, 0, 1, 0, 2, 0, 0, 96)
+tile_set = ExtResource("2_bbcpu")
+
+[editable path="GravitationalField"]

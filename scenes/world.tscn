@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://c3fngabup1hng"]
 
 [ext_resource type="PackedScene" uid="uid://ceelqrv74fvoh" path="res://scenes/Space.tscn" id="1_7g83o"]
-[ext_resource type="PackedScene" uid="uid://s8j3uuu8a1at" path="res://scenes/asteroids/Asteroid_01.tscn" id="1_32lhk"]
-[ext_resource type="PackedScene" uid="uid://lg03c5g7iawu" path="res://scenes/Player.tscn" id="2_7g83o"]
+[ext_resource type="PackedScene" uid="uid://s8j3uuu8a1at" path="res://scenes/Asteroids/asteroid_01.tscn" id="1_32lhk"]
+[ext_resource type="PackedScene" uid="uid://lg03c5g7iawu" path="res://scenes/player.tscn" id="2_7g83o"]
 [ext_resource type="AudioStream" uid="uid://dqrdbnrpywamr" path="res://audio/music.wav" id="4_d1c63"]
+[ext_resource type="PackedScene" uid="uid://c6kjpxq47hter" path="res://scenes/Asteroids/asteroid_02.tscn" id="5_71j4m"]
 
 [node name="World" type="Node2D" unique_id=944912104]
 
@@ -19,3 +20,6 @@ position = Vector2(40, -160)
 stream = ExtResource("4_d1c63")
 volume_db = -3.0
 autoplay = true
+
+[node name="Asteroid_02" parent="." unique_id=1005944811 instance=ExtResource("5_71j4m")]
+position = Vector2(33, -392)
