@@ -6,10 +6,7 @@
 
 [node name="World" type="Node2D" unique_id=944912104]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=638716412]
-layer = -1
-
-[node name="Space" parent="CanvasLayer" unique_id=1708203644 instance=ExtResource("1_7g83o")]
+[node name="Space" parent="." unique_id=1708203644 instance=ExtResource("1_7g83o")]
 metadata/_edit_use_anchors_ = true
 
 [node name="Asteroid_01" parent="." unique_id=1759707247 instance=ExtResource("1_32lhk")]

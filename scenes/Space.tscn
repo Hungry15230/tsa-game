@@ -15,7 +15,10 @@ shader_parameter/size = 6.0
 shader_parameter/direction = Vector2(-1, -1)
 shader_parameter/speed = 0.25
 
-[node name="Space" type="Control" unique_id=2010792422]
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1232102997]
+layer = -1
+
+[node name="Space" type="Control" parent="." unique_id=2010792422]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,7 +26,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Black" type="ColorRect" parent="." unique_id=144758385]
+[node name="Black" type="ColorRect" parent="Space" unique_id=144758385]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,7 +35,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Stars" type="ColorRect" parent="." unique_id=622412422]
+[node name="Stars" type="ColorRect" parent="Space" unique_id=622412422]
 material = SubResource("ShaderMaterial_v7hdu")
 layout_mode = 1
 anchors_preset = 15
