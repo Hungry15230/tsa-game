@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://06i17jxv5cqf"
-path="res://.godot/imported/Marc_mk4_spacewalk_anim.png-bd60b108bdfd73365a7aabc95b1427b4.ctex"
+uid="uid://b5m6bg3odt8c3"
+path="res://.godot/imported/Stars5.png-3be4742d60a5ac99c0a5dfea0da07bbc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/player/Marc_mk4_spacewalk_anim.png"
-dest_files=["res://.godot/imported/Marc_mk4_spacewalk_anim.png-bd60b108bdfd73365a7aabc95b1427b4.ctex"]
+source_file="res://images/background/Stars5.png"
+dest_files=["res://.godot/imported/Stars5.png-3be4742d60a5ac99c0a5dfea0da07bbc.ctex"]
 
 [params]
 

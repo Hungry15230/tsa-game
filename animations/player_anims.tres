@@ -1,9 +1,9 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://by4n5tvwhul5u"]
 
-[ext_resource type="Texture2D" uid="uid://cf121qx2qc2ei" path="res://resources/player/Marc_mk4_spaceborne.png" id="1_3eehe"]
-[ext_resource type="Texture2D" uid="uid://dd1q83waljp6c" path="res://resources/player/Marc_mk4_spaceidle_anim.png" id="1_rl620"]
-[ext_resource type="Texture2D" uid="uid://dqftooawke2dq" path="res://resources/player/Marc_mk4_jump_anim.png" id="3_7jcqt"]
-[ext_resource type="Texture2D" uid="uid://06i17jxv5cqf" path="res://resources/player/Marc_mk4_spacewalk_anim.png" id="4_74uub"]
+[ext_resource type="Texture2D" uid="uid://cf121qx2qc2ei" path="res://images/player/Marc_mk4_spaceborne.png" id="1_3eehe"]
+[ext_resource type="Texture2D" uid="uid://dd1q83waljp6c" path="res://images/player/Marc_mk4_spaceidle_anim.png" id="1_rl620"]
+[ext_resource type="Texture2D" uid="uid://dqftooawke2dq" path="res://images/player/Marc_mk4_jump_anim.png" id="3_7jcqt"]
+[ext_resource type="Texture2D" uid="uid://06i17jxv5cqf" path="res://images/player/Marc_mk4_spacewalk_anim.png" id="4_74uub"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yamcs"]
 atlas = ExtResource("1_rl620")

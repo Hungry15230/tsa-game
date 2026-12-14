@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmkbejkwvsbry"
-path="res://.godot/imported/Edge_5.png-1380fcab77c0883fb16e2814dd3b4ec8.ctex"
+uid="uid://bcudkvd02qx0x"
+path="res://.godot/imported/Corner_2.png-028124eb5894ffaf6b46cea955eabd89.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/asteroid/Edge_5.png"
-dest_files=["res://.godot/imported/Edge_5.png-1380fcab77c0883fb16e2814dd3b4ec8.ctex"]
+source_file="res://images/asteroid/Corner_2.png"
+dest_files=["res://.godot/imported/Corner_2.png-028124eb5894ffaf6b46cea955eabd89.ctex"]
 
 [params]
 

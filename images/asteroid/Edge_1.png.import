@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0egn72w5nfhd"
-path="res://.godot/imported/Stars3.png-b700709449c134dc029e16fae3ba3591.ctex"
+uid="uid://0eartk67nlar"
+path="res://.godot/imported/Edge_1.png-d53b16e4ad60376c9d190ff2e9f537cb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/background/Stars3.png"
-dest_files=["res://.godot/imported/Stars3.png-b700709449c134dc029e16fae3ba3591.ctex"]
+source_file="res://images/asteroid/Edge_1.png"
+dest_files=["res://.godot/imported/Edge_1.png-d53b16e4ad60376c9d190ff2e9f537cb.ctex"]
 
 [params]
 

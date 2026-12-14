@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dd1q83waljp6c"
-path="res://.godot/imported/Marc_mk4_spaceidle_anim.png-cf8d847c715abadf5903ceba1435a177.ctex"
+path="res://.godot/imported/Marc_mk4_spaceidle_anim.png-d305c4b49f031add2d998965420ff866.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/player/Marc_mk4_spaceidle_anim.png"
-dest_files=["res://.godot/imported/Marc_mk4_spaceidle_anim.png-cf8d847c715abadf5903ceba1435a177.ctex"]
+source_file="res://images/player/Marc_mk4_spaceidle_anim.png"
+dest_files=["res://.godot/imported/Marc_mk4_spaceidle_anim.png-d305c4b49f031add2d998965420ff866.ctex"]
 
 [params]
 

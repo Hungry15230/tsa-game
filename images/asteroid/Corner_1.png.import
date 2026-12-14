@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjdc361slaklc"
-path="res://.godot/imported/Center.png-d0a127ef5484f594cbe6e9c08d06de61.ctex"
+uid="uid://dhefasylpppaj"
+path="res://.godot/imported/Corner_1.png-cab21d1441e1fa5221c72d6711d3ba33.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/asteroid/Center.png"
-dest_files=["res://.godot/imported/Center.png-d0a127ef5484f594cbe6e9c08d06de61.ctex"]
+source_file="res://images/asteroid/Corner_1.png"
+dest_files=["res://.godot/imported/Corner_1.png-cab21d1441e1fa5221c72d6711d3ba33.ctex"]
 
 [params]
 

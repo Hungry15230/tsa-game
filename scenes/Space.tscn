@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://ceelqrv74fvoh"]
 
 [ext_resource type="Shader" uid="uid://c1g24yn48gc5a" path="res://shaders/Space.gdshader" id="1_3swrr"]
-[ext_resource type="Texture2D" uid="uid://b5m6bg3odt8c3" path="res://resources/background/Stars5.png" id="2_c73yp"]
-[ext_resource type="Script" uid="uid://iun1p0tesulk" path="res://scenes/stars.gd" id="3_l0l3b"]
-[ext_resource type="Texture2D" uid="uid://pllt781hlqhf" path="res://resources/background/Stars4.png" id="4_3hkh3"]
-[ext_resource type="Texture2D" uid="uid://sh1ifk6oo8a6" path="res://resources/background/Stars1.png" id="4_suwts"]
-[ext_resource type="Texture2D" uid="uid://4vmuj332ory4" path="res://resources/background/Stars2.png" id="5_0bwyj"]
-[ext_resource type="Texture2D" uid="uid://b0egn72w5nfhd" path="res://resources/background/Stars3.png" id="6_on0d7"]
+[ext_resource type="Texture2D" uid="uid://b5m6bg3odt8c3" path="res://images/background/Stars5.png" id="2_c73yp"]
+[ext_resource type="Script" uid="uid://iun1p0tesulk" path="res://scripts/stars.gd" id="3_l0l3b"]
+[ext_resource type="Texture2D" uid="uid://pllt781hlqhf" path="res://images/background/Stars4.png" id="4_3hkh3"]
+[ext_resource type="Texture2D" uid="uid://sh1ifk6oo8a6" path="res://images/background/Stars1.png" id="4_suwts"]
+[ext_resource type="Texture2D" uid="uid://4vmuj332ory4" path="res://images/background/Stars2.png" id="5_0bwyj"]
+[ext_resource type="Texture2D" uid="uid://b0egn72w5nfhd" path="res://images/background/Stars3.png" id="6_on0d7"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v7hdu"]
 shader = ExtResource("1_3swrr")

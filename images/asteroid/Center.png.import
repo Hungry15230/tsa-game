@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqftooawke2dq"
-path="res://.godot/imported/Marc_mk4_jump_anim.png-daa0c893d97f3f93cc4c86b0847c8d5e.ctex"
+uid="uid://bjdc361slaklc"
+path="res://.godot/imported/Center.png-6e98a6aa4e3f91522090d2fdd98fa281.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/player/Marc_mk4_jump_anim.png"
-dest_files=["res://.godot/imported/Marc_mk4_jump_anim.png-daa0c893d97f3f93cc4c86b0847c8d5e.ctex"]
+source_file="res://images/asteroid/Center.png"
+dest_files=["res://.godot/imported/Center.png-6e98a6aa4e3f91522090d2fdd98fa281.ctex"]
 
 [params]
 
