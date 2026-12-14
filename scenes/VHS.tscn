@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dmj1rnrskm86x"]
+
+[ext_resource type="Shader" uid="uid://csanmf02liyp5" path="res://shaders/vhs.gdshader" id="1_8v0or"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d1c63"]
+shader = ExtResource("1_8v0or")
+shader_parameter/intensity = 1.0
+shader_parameter/chroma_shift = 2.5
+shader_parameter/chroma_bleed = 0.6
+shader_parameter/saturation = 0.8
+shader_parameter/tint = Color(1, 0.96, 0.9, 1)
+shader_parameter/line_wobble = 1.2
+shader_parameter/tracking_amount = 0.35
+shader_parameter/tracking_speed = 0.6
+shader_parameter/tracking_height = 0.08
+shader_parameter/head_switch_height = 0.03
+shader_parameter/noise_amount = 0.12
+shader_parameter/static_lines = 0.25
+shader_parameter/flicker = 0.04
+
+[node name="vhs effect" type="ColorRect" unique_id=1059635068]
+material = SubResource("ShaderMaterial_d1c63")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
