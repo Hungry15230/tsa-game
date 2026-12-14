@@ -6,9 +6,11 @@
 [node name="Asteroid_01" type="Node2D" unique_id=1759707247]
 
 [node name="GravitationalField" parent="." unique_id=796525996 instance=ExtResource("1_igem5")]
+gravity_point_unit_distance = 96.0
+gravity = 1200.0
 
 [node name="Field" parent="GravitationalField" index="0" unique_id=1215492627]
-polygon = PackedVector2Array(-93, -32, -93, 26, -56, 52, -20, 102, 22, 102, 56, 54, 94, 37, 95, -30, 60, -56, 38, -116, -32, -116, -62, -59)
+polygon = PackedVector2Array(-122, -49, -129, 30, -100, 74, -46, 118, 22, 120, 88, 110, 113, 64, 120, -28, 113, -68, 81, -109, -24, -121, -89, -105)
 
 [node name="Tiles" type="TileMapLayer" parent="." unique_id=997810977]
 texture_filter = 1

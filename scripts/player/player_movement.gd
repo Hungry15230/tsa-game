@@ -92,44 +92,53 @@ func update_animation() -> void:
 func add_gravity_field(field: Area2D) -> void:
 	if not gravity_fields.has(field):
 		gravity_fields.append(field)
+		get_active_gravity_field()
 
 func calculate_gravity(delta: float) -> void:
-	get_nearest_gravity_field()
+	get_active_gravity_field()
 	get_gravity_direction(delta)
 	# Keep up dir updated as opposite of grav
 	up_direction = -gravity_direction
 	
 	# If it doesn't have any active fields, no gravity
-	if gravity_fields:
+	if gravity_fields and active_gravity_field:
 		gravity_strength = active_gravity_field.gravity
 	else:
 		gravity_strength = 0
 
-func get_nearest_gravity_field() -> void:
-	# Gets the nearest asteroid that the player is currently in the field of
-	if not gravity_fields.is_empty():
+func get_nearest_asteroid() -> Node:
 		# preps vars
-		var nearest_field: Area2D
+		var asteroid: Node = null
 		var nearest_distance := INF
+		var _active_field: Area2D = null
 		
 		for field in gravity_fields:
-			# Makes sure it still, ya know, exists
-			if not is_instance_valid(field):
-				# Uh. Do nothing if it's not there. Duh.
-				continue
-			
-			var asteroid = field.get_parent()
-			# Pythagoras is pretty cool. Gets the distance from char to asteroid
+			asteroid = field.get_parent().get_parent()
 			var distance = global_position.distance_squared_to(asteroid.global_position)
 			
 			# If it finds a closer one, set it as the closest. Simple, right?
 			if distance < nearest_distance:
 				nearest_distance = distance
-				nearest_field = field
 		
-		# if it actually finds one, set it as current
-		if nearest_field != null:
-			active_gravity_field = nearest_field
+		return asteroid
+		
+
+func get_active_gravity_field() -> void:
+	# Gets the nearest asteroid that the player is currently in the field of
+	if not gravity_fields.is_empty():
+		var nearest_asteroid = get_nearest_asteroid()
+		var highest_priority := 1
+		var _active_field = null
+		# must have active field to go on
+		
+		print("Parent: ", nearest_asteroid)
+		var fields = nearest_asteroid.get_child(0).get_children()
+		for field in fields:
+			var field_priority = field.field_priority
+			if field_priority > highest_priority:
+				highest_priority = field.field_priority
+				_active_field = field
+		active_gravity_field = _active_field
 
 func get_gravity_direction(delta: float) -> void:
 	# Gets gravity dir relative to current asteroid
