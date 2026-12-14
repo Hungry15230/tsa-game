@@ -61,7 +61,8 @@ func _input(event: InputEvent) -> void:
 		if is_on_floor():
 			jump()
 	if event.is_action_pressed("game_launch_player"):
-		current_state = state.JUMPING
+		if is_on_floor():
+			launch()
 
 func jump() -> void:
 	current_state = state.JUMPING
