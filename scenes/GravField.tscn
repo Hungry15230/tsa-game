@@ -19,4 +19,4 @@ default_color = Color(0.32368657, 0.1384578, 0.48459166, 1)
 script = ExtResource("2_v7hdu")
 
 [node name="FieldFill" type="Polygon2D" parent="." unique_id=1889252353]
-color = Color(0.48071545, 0.2301934, 0.70025486, 1)
+color = Color(0.48235294, 0.23137255, 0.7019608, 0.5254902)

@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://ceelqrv74fvoh"]
+
+[ext_resource type="Shader" uid="uid://c1g24yn48gc5a" path="res://scenes/Space.gdshader" id="1_3swrr"]
+[ext_resource type="Texture2D" uid="uid://b5m6bg3odt8c3" path="res://resources/background/Stars5.png" id="2_c73yp"]
+[ext_resource type="Script" uid="uid://iun1p0tesulk" path="res://scenes/stars.gd" id="3_l0l3b"]
+[ext_resource type="Texture2D" uid="uid://pllt781hlqhf" path="res://resources/background/Stars4.png" id="4_3hkh3"]
+[ext_resource type="Texture2D" uid="uid://sh1ifk6oo8a6" path="res://resources/background/Stars1.png" id="4_suwts"]
+[ext_resource type="Texture2D" uid="uid://4vmuj332ory4" path="res://resources/background/Stars2.png" id="5_0bwyj"]
+[ext_resource type="Texture2D" uid="uid://b0egn72w5nfhd" path="res://resources/background/Stars3.png" id="6_on0d7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v7hdu"]
+shader = ExtResource("1_3swrr")
+shader_parameter/pattern = ExtResource("2_c73yp")
+shader_parameter/size = 6.0
+shader_parameter/direction = Vector2(-1, -1)
+shader_parameter/speed = 0.25
+
+[node name="Space" type="Control" unique_id=2010792422]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Black" type="ColorRect" parent="." unique_id=144758385]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Stars" type="ColorRect" parent="." unique_id=622412422]
+material = SubResource("ShaderMaterial_v7hdu")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_l0l3b")
+patterns = Array[Texture2D]([ExtResource("4_suwts"), ExtResource("5_0bwyj"), ExtResource("6_on0d7"), ExtResource("4_3hkh3"), ExtResource("2_c73yp")])
