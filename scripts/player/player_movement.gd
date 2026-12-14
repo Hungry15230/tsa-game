@@ -43,7 +43,6 @@ func _on_animation_finish() -> void:
 	if sprite.animation == "jump":
 		velocity += -gravity_direction * jump_strength
 		sprite.play("float")
-		sprite.set_frame_and_progress(current_frame, current_progress)
 		current_state = state.FLOATING
 	
 func _input(event: InputEvent) -> void:
@@ -163,7 +162,7 @@ func _physics_process(delta: float) -> void:
 	
 	var input_direction := Input.get_axis("game_left", "game_right")
 	
-	if not current_state == state.JUMPING:
+	if not current_state in [state.JUMPING]:
 		if is_on_floor() and input_direction:
 			current_state = state.WALKING
 		elif is_on_floor() and not input_direction:
