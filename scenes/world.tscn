@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ceelqrv74fvoh" path="res://scenes/Space.tscn" id="1_7g83o"]
 [ext_resource type="PackedScene" uid="uid://s8j3uuu8a1at" path="res://scenes/asteroids/Asteroid_01.tscn" id="1_32lhk"]
 [ext_resource type="PackedScene" uid="uid://lg03c5g7iawu" path="res://scenes/Player.tscn" id="2_7g83o"]
+[ext_resource type="AudioStream" uid="uid://dqrdbnrpywamr" path="res://audio/music.wav" id="4_d1c63"]
 
 [node name="World" type="Node2D" unique_id=944912104]
 
@@ -13,3 +14,8 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Player" parent="." unique_id=832273500 instance=ExtResource("2_7g83o")]
 position = Vector2(40, -160)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1477963728]
+stream = ExtResource("4_d1c63")
+volume_db = -3.0
+autoplay = true
