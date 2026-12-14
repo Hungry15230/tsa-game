@@ -5,7 +5,7 @@ extends ColorRect
 
 func _ready() -> void:
 	
-	if patterns.is_empty():
+	if patterns.is_empty(): 
 		return
 	
 	# chooses at random
