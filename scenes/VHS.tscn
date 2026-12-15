@@ -18,7 +18,7 @@ shader_parameter/noise_amount = 0.12
 shader_parameter/static_lines = 0.25
 shader_parameter/flicker = 0.04
 
-[node name="vhs effect" type="ColorRect" unique_id=1059635068]
+[node name="vhsEffect" type="ColorRect" unique_id=1059635068]
 material = SubResource("ShaderMaterial_d1c63")
 anchors_preset = 15
 anchor_right = 1.0
