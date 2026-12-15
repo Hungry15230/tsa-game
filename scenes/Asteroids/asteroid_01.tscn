@@ -12,14 +12,14 @@ gravity = 800.0
 field_priority = 1
 
 [node name="Field" parent="Fields/InnerField" index="0" unique_id=1215492627]
-polygon = PackedVector2Array(-214, 2, -192, 101, -117, 162, 92, 165, 177, 116, 203, 22, 189, -59, 155, -142, 92, -172, -15, -180, -106, -165, -188, -91)
+polygon = PackedVector2Array(-214, 2, -192, 101, -117, 162, 92, 165, 203, 22, 189, -59, 155, -142, 92, -172, -15, -180, -106, -165, -188, -91)
 
 [node name="OuterField" parent="Fields" unique_id=434185581 instance=ExtResource("1_s5epe")]
 scale = Vector2(2, 2)
 gravity = 200.0
 
 [node name="Field" parent="Fields/OuterField" index="0" unique_id=1215492627]
-polygon = PackedVector2Array(-214, 2, -192, 101, -117, 162, 92, 165, 177, 116, 203, 22, 189, -59, 155, -142, 92, -172, -15, -180, -106, -165, -188, -91)
+polygon = PackedVector2Array(-214, 2, -192, 101, -117, 162, 92, 165, 203, 22, 189, -59, 155, -142, 92, -172, -15, -180, -106, -165, -188, -91)
 
 [node name="FieldBorder" parent="Fields/OuterField" index="1" unique_id=1378956603]
 width = 0.0
