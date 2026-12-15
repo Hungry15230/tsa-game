@@ -1,18 +1,33 @@
-[gd_scene format=4 uid="uid://s8j3uuu8a1at"]
+[gd_scene format=4 uid="uid://7v8mlnfdmubr"]
 
-[ext_resource type="PackedScene" uid="uid://d4f8fa0owtful" path="res://scenes/GravField.tscn" id="1_nxtu2"]
 [ext_resource type="TileSet" uid="uid://b5fj65mrnpg5o" path="res://tilesets/asteroid/asteroid_tileset.tres" id="1_s1w4f"]
+[ext_resource type="PackedScene" uid="uid://d4f8fa0owtful" path="res://scenes/grav_field.tscn" id="1_s5epe"]
 
 [node name="Asteroid_01" type="Node2D" unique_id=1759707247]
 
-[node name="GravitationalField" parent="." unique_id=796525996 instance=ExtResource("1_nxtu2")]
+[node name="Fields" type="Node2D" parent="." unique_id=1073789713]
 
-[node name="Field" parent="GravitationalField" index="0" unique_id=1215492627]
+[node name="InnerField" parent="Fields" unique_id=796525996 instance=ExtResource("1_s5epe")]
+gravity = 800.0
+field_priority = 1
+
+[node name="Field" parent="Fields/InnerField" index="0" unique_id=1215492627]
 polygon = PackedVector2Array(-214, 2, -192, 101, -117, 162, 92, 165, 177, 116, 203, 22, 189, -59, 155, -142, 92, -172, -15, -180, -106, -165, -188, -91)
+
+[node name="OuterField" parent="Fields" unique_id=434185581 instance=ExtResource("1_s5epe")]
+scale = Vector2(2, 2)
+gravity = 200.0
+
+[node name="Field" parent="Fields/OuterField" index="0" unique_id=1215492627]
+polygon = PackedVector2Array(-214, 2, -192, 101, -117, 162, 92, 165, 177, 116, 203, 22, 189, -59, 155, -142, 92, -172, -15, -180, -106, -165, -188, -91)
+
+[node name="FieldBorder" parent="Fields/OuterField" index="1" unique_id=1378956603]
+width = 0.0
 
 [node name="Tiles" type="TileMapLayer" parent="." unique_id=997810977]
 texture_filter = 1
 tile_map_data = PackedByteArray("AAD9/wAADQABAAIAAGD+////DQABAAAAAAD+/wAADQABAAEAAGD+/wEADQABAAAAAGD///7/DQABAAAAAAD/////DQAAAAEAAAD//wAADQAAAAAAAAD//wEADQACAAEAADAAAP3/DQABAAIAAAAAAP7/DQABAAEAAAAAAP//DQAAAAAAAAAAAAAADQAAAAEAADAAAAEADQABAAAAADABAP7/DQABAAAAAFABAP//DQACAAEAAFABAAAADQABAAAAADA=")
 tile_set = ExtResource("1_s1w4f")
 
-[editable path="GravitationalField"]
+[editable path="Fields/InnerField"]
+[editable path="Fields/OuterField"]

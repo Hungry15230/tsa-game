@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://d4f8fa0owtful"]
+
+[ext_resource type="Script" uid="uid://boh32bndhoo5f" path="res://scripts/asteroids/gravitational_field.gd" id="1_74mq6"]
+[ext_resource type="Shader" uid="uid://cpac5nlir52uq" path="res://shaders/grav_field.gdshader" id="2_hg7xp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vq1j7"]
+shader = ExtResource("2_hg7xp")
+shader_parameter/particle_color = Color(0.47631544, 0.22708702, 0.69442433, 1)
+shader_parameter/speed = 1.0
+shader_parameter/density = 2.0
+shader_parameter/particle_size = 0.125
+
+[node name="GravitationalField" type="Area2D" unique_id=796525996 node_paths=PackedStringArray("area", "border")]
+gravity_space_override = 3
+gravity_point = true
+gravity_point_unit_distance = 80.0
+gravity = 600.0
+script = ExtResource("1_74mq6")
+area = NodePath("Field")
+border = NodePath("FieldBorder")
+
+[node name="Field" type="CollisionPolygon2D" parent="." unique_id=1215492627]
+polygon = PackedVector2Array(-214, 2, -192, 101, -117, 162, 92, 165, 177, 116, 203, 22, 189, -59, 155, -142, 92, -172, -15, -180, -106, -165, -186, -85)
+
+[node name="FieldBorder" type="Line2D" parent="." unique_id=1378956603]
+material = SubResource("ShaderMaterial_vq1j7")
+closed = true
+default_color = Color(0.3254902, 0.13725491, 0.4862745, 1)
+texture_mode = 1

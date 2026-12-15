@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0egn72w5nfhd"
-path="res://.godot/imported/Stars3.png-0bf461557cf4367b68593f5c43510421.ctex"
+path="res://.godot/imported/stars_03.png-f620fc3cf59b2bfdd7a350d5573c4568.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/background/Stars3.png"
-dest_files=["res://.godot/imported/Stars3.png-0bf461557cf4367b68593f5c43510421.ctex"]
+source_file="res://images/background/stars_03.png"
+dest_files=["res://.godot/imported/stars_03.png-f620fc3cf59b2bfdd7a350d5573c4568.ctex"]
 
 [params]
 

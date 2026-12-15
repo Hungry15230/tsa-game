@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://pllt781hlqhf"
-path="res://.godot/imported/Stars4.png-f28663ec937eda392424f97aa4847606.ctex"
+uid="uid://b5m6bg3odt8c3"
+path="res://.godot/imported/stars_05.png-f3abf4bee5b4e83f96b74d929789c56a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/background/Stars4.png"
-dest_files=["res://.godot/imported/Stars4.png-f28663ec937eda392424f97aa4847606.ctex"]
+source_file="res://images/background/stars_05.png"
+dest_files=["res://.godot/imported/stars_05.png-f3abf4bee5b4e83f96b74d929789c56a.ctex"]
 
 [params]
 

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c6kjpxq47hter"]
+
+[ext_resource type="PackedScene" uid="uid://d4f8fa0owtful" path="res://scenes/grav_field.tscn" id="1_igem5"]
+[ext_resource type="TileSet" uid="uid://b5fj65mrnpg5o" path="res://tilesets/asteroid/asteroid_tileset.tres" id="2_bbcpu"]
+
+[node name="Asteroid_02" type="Node2D" unique_id=1759707247]
+
+[node name="Fields" type="Node2D" parent="." unique_id=897869692]
+
+[node name="InnerField" parent="Fields" unique_id=796525996 instance=ExtResource("1_igem5")]
+gravity = 400.0
+field_priority = 1
+
+[node name="Field" parent="Fields/InnerField" index="0" unique_id=1215492627]
+polygon = PackedVector2Array(-122, -49, -129, 30, -100, 74, -46, 118, 22, 120, 88, 110, 113, 64, 120, -28, 113, -68, 81, -109, -24, -121, -89, -105)
+
+[node name="OuterField" parent="Fields" unique_id=1210479468 instance=ExtResource("1_igem5")]
+scale = Vector2(2, 2)
+gravity = 400.0
+
+[node name="Field" parent="Fields/OuterField" index="0" unique_id=1215492627]
+polygon = PackedVector2Array(-122, -49, -129, 30, -100, 74, -46, 118, 22, 120, 88, 110, 113, 64, 120, -28, 113, -68, 81, -109, -24, -121, -89, -105)
+
+[node name="FieldBorder" parent="Fields/OuterField" index="1" unique_id=1378956603]
+width = 0.0
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=997810977]
+texture_filter = 1
+position = Vector2(-16, 16)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 255, 255, 13, 0, 2, 0, 2, 0, 0, 0, 0, 0, 254, 255, 13, 0, 1, 0, 2, 0, 0, 0, 1, 0, 255, 255, 13, 0, 1, 0, 2, 0, 0, 80, 0, 0, 0, 0, 13, 0, 1, 0, 2, 0, 0, 48, 255, 255, 255, 255, 13, 0, 1, 0, 2, 0, 0, 96)
+tile_set = ExtResource("2_bbcpu")
+
+[editable path="Fields/InnerField"]
+[editable path="Fields/OuterField"]
