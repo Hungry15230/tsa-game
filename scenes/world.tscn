@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://0p5kkxxje1lw"]
 
 [ext_resource type="PackedScene" uid="uid://ceelqrv74fvoh" path="res://scenes/Space.tscn" id="1_71j4m"]
-[ext_resource type="PackedScene" uid="uid://7v8mlnfdmubr" path="res://scenes/asteroids/asteroid_01.tscn" id="2_qfnet"]
-[ext_resource type="PackedScene" uid="uid://lg03c5g7iawu" path="res://scenes/Player.tscn" id="3_i7141"]
+[ext_resource type="PackedScene" uid="uid://7v8mlnfdmubr" path="res://scenes/Asteroids/asteroid_01.tscn" id="2_qfnet"]
+[ext_resource type="PackedScene" uid="uid://lg03c5g7iawu" path="res://scenes/player.tscn" id="3_i7141"]
 [ext_resource type="AudioStream" uid="uid://dqrdbnrpywamr" path="res://audio/music.wav" id="4_4mrxx"]
-[ext_resource type="PackedScene" uid="uid://c6kjpxq47hter" path="res://scenes/asteroids/asteroid_02.tscn" id="5_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://c6kjpxq47hter" path="res://scenes/Asteroids/asteroid_02.tscn" id="5_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://bc1b1gd58hlr8" path="res://scenes/Asteroids/asteroid_03.tscn" id="6_qfnet"]
 
 [node name="World" type="Node2D" unique_id=944912104]
 
@@ -23,3 +24,6 @@ autoplay = true
 
 [node name="Space" parent="." unique_id=1708203644 instance=ExtResource("1_71j4m")]
 metadata/_edit_use_anchors_ = true
+
+[node name="Asteroid_03" parent="." unique_id=1625431833 instance=ExtResource("6_qfnet")]
+position = Vector2(546, -124)
