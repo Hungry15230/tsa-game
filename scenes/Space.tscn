@@ -15,7 +15,7 @@ shader_parameter/size = 6.0
 shader_parameter/direction = Vector2(-1, -1)
 shader_parameter/speed = 0.25
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=1232102997]
+[node name="Space" type="CanvasLayer" unique_id=1232102997]
 layer = -1
 
 [node name="Space" type="Control" parent="." unique_id=2010792422]

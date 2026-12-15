@@ -16,7 +16,6 @@ polygon = PackedVector2Array(-177, -112, -192, 0, -185, 91, -104, 171, 27, 172, 
 [node name="OuterField" parent="Fields" unique_id=881463360 instance=ExtResource("1_e0lur")]
 scale = Vector2(2, 2)
 gravity = 200.0
-field_priority = 1
 
 [node name="Field" parent="Fields/OuterField" index="0" unique_id=1215492627]
 polygon = PackedVector2Array(-177, -112, -192, 0, -185, 91, -104, 171, 27, 172, 134, 160, 194, 46, 190, -75, 151, -152, 0, -170, -114, -161)
