@@ -1,0 +1,36 @@
+[gd_resource type="TileSet" format=3 uid="uid://ce1pf2471s4ho"]
+
+[ext_resource type="Texture2D" uid="uid://cvgy31uxqiilw" path="res://images/menu/Menucorner.png" id="1_rnwt5"]
+[ext_resource type="Texture2D" uid="uid://c8j6nrjby7hu0" path="res://images/menu/Menuinside.png" id="2_bf5ga"]
+[ext_resource type="Texture2D" uid="uid://ni8b0fqrvn7g" path="res://images/menu/Menuside.png" id="3_vkkqo"]
+[ext_resource type="Texture2D" uid="uid://cbp8hhsv31v3o" path="res://tilesets/menu/menu_tileset.png" id="4_jpwn2"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p0qer"]
+texture = ExtResource("1_rnwt5")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b3myh"]
+texture = ExtResource("2_bf5ga")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kjept"]
+texture = ExtResource("3_vkkqo")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u1560"]
+texture = ExtResource("4_jpwn2")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_p0qer")
+sources/1 = SubResource("TileSetAtlasSource_b3myh")
+sources/2 = SubResource("TileSetAtlasSource_kjept")
+sources/3 = SubResource("TileSetAtlasSource_u1560")

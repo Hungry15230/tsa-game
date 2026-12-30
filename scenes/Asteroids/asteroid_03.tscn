@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://d4f8fa0owtful" path="res://scenes/grav_field.tscn" id="1_e0lur"]
 [ext_resource type="TileSet" uid="uid://b5fj65mrnpg5o" path="res://tilesets/asteroid/asteroid_tileset.tres" id="2_n10hj"]
-[ext_resource type="PackedScene" uid="uid://dmj1rnrskm86x" path="res://scenes/vhs.tscn" id="3_oba3b"]
 
 [node name="Asteroid_03" type="Node2D" unique_id=1759707247]
 
@@ -29,12 +28,6 @@ texture_filter = 1
 position = Vector2(-16, 16)
 tile_map_data = PackedByteArray("AAACAP3/DQABAAAAAFACAAEADQABAAAAADD+/wEADQABAAAAAGD+//3/DQABAAAAAAD///7/DQAAAAEAADABAP7/DQAAAAEAAGABAAAADQAAAAEAAAD//wAADQAAAAEAAFD///3/DQACAAEAAAAAAP3/DQACAAEAAAABAP3/DQACAAEAAAACAP7/DQACAAEAAFACAP//DQACAAEAAFACAAAADQACAAEAAFABAAEADQACAAEAADAAAAEADQACAAEAADD//wEADQACAAEAADD+/wAADQACAAEAAGD+////DQACAAEAAGD+//7/DQACAAEAAGAAAP7/DQACAAEAADABAP//DQACAAEAAGAAAAAADQACAAEAAAD/////DQACAAEAAFA=")
 tile_set = ExtResource("2_n10hj")
-
-[node name="vhsEffect" parent="." unique_id=1059635068 instance=ExtResource("3_oba3b")]
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
 
 [editable path="Fields/InnerField"]
 [editable path="Fields/OuterField"]
