@@ -27,6 +27,7 @@ var current_frame = 0
 var current_progress = 0
 var launching := false
 var has_left_floor := false
+var player_control := false
 
 enum state
 {
@@ -57,6 +58,7 @@ func _on_animation_finish() -> void:
 		sprite.play("float")
 	
 func _input(event: InputEvent) -> void:
+	if not player_control: return
 	if event.is_action_pressed("game_jump"):
 		if is_on_floor():
 			jump()
@@ -206,6 +208,7 @@ func _physics_process(delta: float) -> void:
 	calculate_gravity(delta)
 	
 	var input_direction := Input.get_axis("game_left", "game_right")
+	if not player_control: input_direction = 0.0
 	
 	if current_state != state.JUMPING:
 		if is_on_floor() and (current_state != state.FLOATING or has_left_floor):
