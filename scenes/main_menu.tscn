@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dmk0e5d0vxpyl" path="res://scenes/main_menu.gd" id="1_l6cm7"]
 [ext_resource type="TileSet" uid="uid://ce1pf2471s4ho" path="res://tilesets/menu/menu_tileset.tres" id="2_ekxnf"]
+[ext_resource type="PackedScene" uid="uid://ceelqrv74fvoh" path="res://scenes/space.tscn" id="3_bqqt6"]
 
 [node name="Control" type="Control" unique_id=2054325942 node_paths=PackedStringArray("play_button")]
 layout_mode = 3
@@ -30,7 +31,8 @@ offset_right = 48.0
 offset_bottom = -123.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Logical Leap"
+bbcode_enabled = true
+text = "[color=#000000]Logical Leap[/color]"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
@@ -51,3 +53,5 @@ offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Play"
+
+[node name="Space" parent="." unique_id=1232102997 instance=ExtResource("3_bqqt6")]
