@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d4dqvtng4cit1"]
 
-[ext_resource type="Script" uid="uid://dysj0o5c80wg5" path="res://scenes/inventory_item.gd" id="1_u4rwp"]
+[ext_resource type="Script" uid="uid://dysj0o5c80wg5" path="res://scripts/inventory_item.gd" id="1_u4rwp"]
 
 [node name="InventoryItem" type="PanelContainer" unique_id=852334839 node_paths=PackedStringArray("icon", "count_label")]
 custom_minimum_size = Vector2(64, 64)

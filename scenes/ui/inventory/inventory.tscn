@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://c7sudo04lxhfr"]
 
 [ext_resource type="TileSet" uid="uid://ce1pf2471s4ho" path="res://tilesets/menu/menu_tileset.tres" id="1_qw0r6"]
-[ext_resource type="Script" uid="uid://cvsi4r2mow603" path="res://scenes/inventory_grid.gd" id="2_hj2ta"]
+[ext_resource type="Script" uid="uid://cvsi4r2mow603" path="res://scripts/inventory_grid.gd" id="2_hj2ta"]
 [ext_resource type="Script" uid="uid://c7s54n0ukvqgx" path="res://scripts/slot_data.gd" id="3_ty45s"]
 [ext_resource type="Resource" uid="uid://b5mlulvfbbnic" path="res://items/iron_ore.tres" id="4_53g1v"]
 [ext_resource type="Resource" uid="uid://683dg2bkhtri" path="res://items/iron_ingot.tres" id="5_yyk2a"]

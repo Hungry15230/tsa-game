@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c6kjpxq47hter"]
 
-[ext_resource type="PackedScene" uid="uid://d4f8fa0owtful" path="res://scenes/grav_field.tscn" id="1_igem5"]
+[ext_resource type="PackedScene" uid="uid://d4f8fa0owtful" path="res://scenes/asteroids/grav_field.tscn" id="1_igem5"]
 [ext_resource type="TileSet" uid="uid://b5fj65mrnpg5o" path="res://tilesets/asteroid/asteroid_tileset.tres" id="2_bbcpu"]
 
 [node name="Asteroid_02" type="Node2D" unique_id=1759707247]

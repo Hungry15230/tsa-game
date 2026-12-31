@@ -1,25 +1,27 @@
 [gd_scene format=4 uid="uid://crfywjf8bkqw5"]
 
-[ext_resource type="Script" uid="uid://dmk0e5d0vxpyl" path="res://scenes/main_menu.gd" id="1_l6cm7"]
-[ext_resource type="TileSet" uid="uid://ce1pf2471s4ho" path="res://tilesets/menu/menu_tileset.tres" id="2_ekxnf"]
-[ext_resource type="PackedScene" uid="uid://ceelqrv74fvoh" path="res://scenes/space.tscn" id="3_bqqt6"]
+[ext_resource type="Script" uid="uid://dmk0e5d0vxpyl" path="res://scripts/main_menu.gd" id="1_1g8jr"]
+[ext_resource type="TileSet" uid="uid://ce1pf2471s4ho" path="res://tilesets/menu/menu_tileset.tres" id="2_m1kxf"]
+[ext_resource type="PackedScene" uid="uid://ceelqrv74fvoh" path="res://scenes/ui/space.tscn" id="3_x2yvf"]
 
-[node name="MainMenu" type="Control" unique_id=2054325942 node_paths=PackedStringArray("play_button")]
+[node name="MainMenu" type="CanvasLayer" unique_id=1474093012]
+
+[node name="MainMenu" type="Control" parent="." unique_id=2054325942 node_paths=PackedStringArray("play_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_l6cm7")
+script = ExtResource("1_1g8jr")
 play_button = NodePath("Play")
 
-[node name="MenuBackground" type="TileMapLayer" parent="." unique_id=1383256921]
+[node name="MenuBackground" type="TileMapLayer" parent="MainMenu" unique_id=1383256921]
 position = Vector2(0, 32)
 tile_map_data = PackedByteArray("AAAMAAUAAwAAAAAAAAANAAUAAwAAAAEAAFANAAYAAwABAAAAAAAOAAYAAwABAAAAAAAOAAUAAwAAAAEAAFAPAAUAAwAAAAEAAFAPAAYAAwABAAAAAAAPAAcAAwABAAAAAAAQAAcAAwABAAAAAAAQAAgAAwABAAAAAAAQAAkAAwABAAAAAAAPAAkAAwABAAAAAAAPAAoAAwABAAAAAAAOAAoAAwABAAAAAAAMAAYAAwAAAAEAAAAMAAcAAwAAAAEAAAAMAAgAAwAAAAEAAAAMAAkAAwAAAAEAAAAMAAoAAwAAAAEAAAAMAAsAAwAAAAEAAAAMAAwAAwAAAAAAAGANAAcAAwABAAAAAAANAAgAAwABAAAAAAANAAkAAwABAAAAAAANAAoAAwABAAAAAAANAAsAAwABAAAAAAANAAwAAwAAAAEAAGAOAAcAAwABAAAAAAAOAAgAAwABAAAAAAAOAAkAAwABAAAAAAAOAAsAAwABAAAAAAAOAAwAAwAAAAEAAGAPAAgAAwABAAAAAAAPAAsAAwABAAAAAAAPAAwAAwAAAAEAAGAQAAUAAwAAAAEAAFAQAAYAAwABAAAAAAAQAAoAAwABAAAAAAAQAAsAAwABAAAAAAAQAAwAAwAAAAEAAGARAAUAAwAAAAEAAFARAAYAAwABAAAAAAARAAcAAwABAAAAAAARAAgAAwABAAAAAAARAAkAAwABAAAAAAARAAoAAwABAAAAAAARAAsAAwABAAAAAAARAAwAAwAAAAEAAGASAAUAAwAAAAEAAFASAAYAAwABAAAAAAASAAcAAwABAAAAAAASAAgAAwABAAAAAAASAAkAAwABAAAAAAASAAoAAwABAAAAAAASAAsAAwABAAAAAAASAAwAAwAAAAEAAGATAAUAAwAAAAEAAFATAAYAAwABAAAAAAATAAcAAwABAAAAAAATAAgAAwABAAAAAAATAAkAAwABAAAAAAATAAoAAwABAAAAAAATAAsAAwABAAAAAAATAAwAAwAAAAEAAGAUAAUAAwAAAAEAAFAUAAYAAwABAAAAAAAUAAcAAwABAAAAAAAUAAgAAwABAAAAAAAUAAkAAwABAAAAAAAUAAoAAwABAAAAAAAUAAsAAwABAAAAAAAUAAwAAwAAAAEAAGAVAAUAAwAAAAEAAFAVAAYAAwABAAAAAAAVAAcAAwABAAAAAAAVAAgAAwABAAAAAAAVAAkAAwABAAAAAAAVAAoAAwABAAAAAAAVAAsAAwABAAAAAAAVAAwAAwAAAAEAAGAWAAUAAwAAAAEAAFAWAAYAAwABAAAAAAAWAAcAAwABAAAAAAAWAAgAAwABAAAAAAAWAAkAAwABAAAAAAAWAAoAAwABAAAAAAAWAAsAAwABAAAAAAAWAAwAAwAAAAEAAGAXAAUAAwAAAAEAAFAXAAYAAwABAAAAAAAXAAcAAwABAAAAAAAXAAgAAwABAAAAAAAXAAkAAwABAAAAAAAXAAoAAwABAAAAAAAXAAsAAwABAAAAAAAXAAwAAwAAAAEAAGAYAAUAAwAAAAEAAFAYAAYAAwABAAAAAAAYAAcAAwABAAAAAAAYAAgAAwABAAAAAAAYAAkAAwABAAAAAAAYAAoAAwABAAAAAAAYAAsAAwABAAAAAAAYAAwAAwAAAAEAAGAZAAUAAwAAAAEAAFAZAAYAAwABAAAAAAAZAAcAAwABAAAAAAAZAAgAAwABAAAAAAAZAAkAAwABAAAAAAAZAAoAAwABAAAAAAAZAAsAAwABAAAAAAAZAAwAAwAAAAEAAGAaAAUAAwAAAAEAAFAaAAYAAwABAAAAAAAaAAcAAwABAAAAAAAaAAgAAwABAAAAAAAaAAkAAwABAAAAAAAaAAoAAwABAAAAAAAaAAsAAwABAAAAAAAaAAwAAwAAAAEAAGAbAAUAAwAAAAAAAFAbAAYAAwAAAAEAADAbAAcAAwAAAAEAADAbAAgAAwAAAAEAADAbAAkAAwAAAAEAADAbAAoAAwAAAAEAADAbAAsAAwAAAAEAADAbAAwAAwAAAAAAADA=")
-tile_set = ExtResource("2_ekxnf")
+tile_set = ExtResource("2_m1kxf")
 
-[node name="Title" type="RichTextLabel" parent="." unique_id=109963455]
+[node name="Title" type="RichTextLabel" parent="MainMenu" unique_id=109963455]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -40,7 +42,7 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Play" type="Button" parent="." unique_id=1280126947]
+[node name="Play" type="Button" parent="MainMenu" unique_id=1280126947]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -55,4 +57,4 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Play"
 
-[node name="Space" parent="." unique_id=1232102997 instance=ExtResource("3_bqqt6")]
+[node name="Space" parent="MainMenu" unique_id=1232102997 instance=ExtResource("3_x2yvf")]

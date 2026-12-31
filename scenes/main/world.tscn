@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://0p5kkxxje1lw"]
+
+[ext_resource type="PackedScene" uid="uid://7v8mlnfdmubr" path="res://scenes/asteroids/asteroid_01.tscn" id="1_1r2wy"]
+[ext_resource type="PackedScene" uid="uid://c6kjpxq47hter" path="res://scenes/asteroids/asteroid_02.tscn" id="2_7te0o"]
+[ext_resource type="PackedScene" uid="uid://bc1b1gd58hlr8" path="res://scenes/asteroids/asteroid_03.tscn" id="3_smv1n"]
+[ext_resource type="PackedScene" uid="uid://bh1fg66jsl0te" path="res://scenes/asteroids/asteroid_04.tscn" id="4_ays12"]
+[ext_resource type="PackedScene" uid="uid://ceelqrv74fvoh" path="res://scenes/ui/space.tscn" id="5_3c7vn"]
+[ext_resource type="PackedScene" uid="uid://lg03c5g7iawu" path="res://scenes/main/player.tscn" id="6_xwd6a"]
+[ext_resource type="PackedScene" uid="uid://c7sudo04lxhfr" path="res://scenes/ui/inventory/inventory.tscn" id="7_sag5l"]
+
+[node name="World" type="Node2D" unique_id=944912104]
+
+[node name="Asteroids" type="Node" parent="." unique_id=911655116]
+
+[node name="Asteroid_01" parent="Asteroids" unique_id=1759707247 instance=ExtResource("1_1r2wy")]
+
+[node name="Asteroid_02" parent="Asteroids" unique_id=1005944811 instance=ExtResource("2_7te0o")]
+position = Vector2(-39.999985, -520)
+rotation = 0.5235988
+
+[node name="Asteroid_03" parent="Asteroids" unique_id=1625431833 instance=ExtResource("3_smv1n")]
+position = Vector2(560, -392)
+rotation = -0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="Asteroid_04" parent="Asteroids" unique_id=978729284 instance=ExtResource("4_ays12")]
+position = Vector2(488, 112)
+
+[node name="Space" parent="." unique_id=1232102997 instance=ExtResource("5_3c7vn")]
+
+[node name="Player" parent="." unique_id=1229040368 node_paths=PackedStringArray("inventory") instance=ExtResource("6_xwd6a")]
+position = Vector2(8, -136)
+inventory = NodePath("../Inventory")
+
+[node name="Inventory" parent="." unique_id=353276387 instance=ExtResource("7_sag5l")]
+visible = false

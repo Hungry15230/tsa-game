@@ -1,6 +1,6 @@
 extends PanelContainer
 
-const ITEM_SCENE := preload("res://scenes/inventory_item.tscn")
+const ITEM_SCENE := preload("res://scenes/ui/inventory/inventory_item.tscn")
 
 @export var inventory_slots: Array[SlotData] = []
 @export var grid: GridContainer

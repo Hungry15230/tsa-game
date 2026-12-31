@@ -7,4 +7,4 @@ func _ready() -> void:
 	play_button.pressed.connect(_play_button_pressed)
 
 func _play_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/world.tscn")
+	get_tree().change_scene_to_file("res://scenes/main/world.tscn")
