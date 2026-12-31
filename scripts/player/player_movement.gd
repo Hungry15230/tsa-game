@@ -22,12 +22,14 @@ var active_gravity_field: Area2D
 @export var sprite: AnimatedSprite2D
 @export var hitbox: CollisionShape2D
 @export var camera: Camera2D
+@export var inventory: CanvasLayer
 
 var current_frame = 0
 var current_progress = 0
 var launching := false
 var has_left_floor := false
-var player_control := false
+var player_control := true
+var inventory_open := false
 
 enum state
 {
@@ -58,13 +60,14 @@ func _on_animation_finish() -> void:
 		sprite.play("float")
 	
 func _input(event: InputEvent) -> void:
-	if not player_control: return
 	if event.is_action_pressed("game_jump"):
-		if is_on_floor():
+		if is_on_floor() and player_control:
 			jump()
 	if event.is_action_pressed("game_launch_player"):
-		if is_on_floor():
+		if is_on_floor() and player_control:
 			launch()
+	if  event.is_action_pressed("game_inventory"):
+		handle_inventory()
 
 func jump() -> void:
 	current_state = state.JUMPING
@@ -75,6 +78,27 @@ func launch() -> void:
 	launching = true
 	current_state = state.JUMPING
 	sprite.play("jump")
+
+func handle_inventory() -> void:
+	if inventory_open:
+		close_inventory()
+	else:
+		open_inventory()
+	toggle_player_control()
+
+func open_inventory() -> void:
+	print("Opened inventory")
+	inventory.visible = true
+	inventory_open = true
+
+func close_inventory() -> void:
+	print("Closed inventory")
+	inventory.visible = false
+	inventory_open = false
+
+func toggle_player_control() -> void:
+	if player_control: player_control = false
+	else: player_control = true
 
 func update_animation() -> void:
 	# print("Current state: ", state.keys()[current_state], " | Animation: ", sprite.animation)

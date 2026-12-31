@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://lg03c5g7iawu" path="res://scenes/player.tscn" id="3_i7141"]
 [ext_resource type="PackedScene" uid="uid://c6kjpxq47hter" path="res://scenes/asteroids/asteroid_02.tscn" id="5_7r4gi"]
 [ext_resource type="PackedScene" uid="uid://bc1b1gd58hlr8" path="res://scenes/asteroids/asteroid_03.tscn" id="6_qfnet"]
+[ext_resource type="PackedScene" uid="uid://c7sudo04lxhfr" path="res://scenes/inventory.tscn" id="7_4mrxx"]
 [ext_resource type="PackedScene" uid="uid://bh1fg66jsl0te" path="res://scenes/asteroids/asteroid_04.tscn" id="7_i7141"]
 
 [node name="World" type="Node2D" unique_id=944912104]
@@ -28,6 +29,10 @@ position = Vector2(488, 112)
 [node name="Background" parent="." unique_id=1708203644 instance=ExtResource("1_71j4m")]
 metadata/_edit_use_anchors_ = true
 
-[node name="Player" parent="." unique_id=832273500 instance=ExtResource("3_i7141")]
+[node name="Player" parent="." unique_id=832273500 node_paths=PackedStringArray("inventory") instance=ExtResource("3_i7141")]
 z_index = 1
 position = Vector2(0, -136)
+inventory = NodePath("../Inventory")
+
+[node name="Inventory" parent="." unique_id=353276387 instance=ExtResource("7_4mrxx")]
+visible = false
