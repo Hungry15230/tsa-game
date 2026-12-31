@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://683dg2bkhtri"]
+
+[ext_resource type="Texture2D" uid="uid://bqdsdttnrapl4" path="res://images/items/Ironingot.png" id="1_l7dfw"]
+[ext_resource type="Script" uid="uid://rvb78wkar5hy" path="res://scripts/item_data.gd" id="1_ryk3d"]
+
+[resource]
+script = ExtResource("1_ryk3d")
+name = "Iron Ingot"
+description = "A refined bar of iron. Now shiny and heavy."
+icon = ExtResource("1_l7dfw")
+max_stack = 64
+metadata/_custom_type_script = "uid://rvb78wkar5hy"

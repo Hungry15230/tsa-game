@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b5mlulvfbbnic"]
+
+[ext_resource type="Texture2D" uid="uid://dxfmvg6aro5ie" path="res://images/items/Ironore.png" id="1_ri5q5"]
+[ext_resource type="Script" uid="uid://rvb78wkar5hy" path="res://scripts/item_data.gd" id="1_vgbwb"]
+
+[resource]
+script = ExtResource("1_vgbwb")
+name = "Iron Ore"
+description = "A raw chunk of iron. It's very heavy."
+icon = ExtResource("1_ri5q5")
+max_stack = 64
+metadata/_custom_type_script = "uid://rvb78wkar5hy"

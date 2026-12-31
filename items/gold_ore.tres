@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://t25weyu3m1p2"]
+
+[ext_resource type="Texture2D" uid="uid://c5vujetu4dxae" path="res://images/items/Goldore.png" id="1_sb1er"]
+[ext_resource type="Script" uid="uid://rvb78wkar5hy" path="res://scripts/item_data.gd" id="2_w2cnx"]
+
+[resource]
+script = ExtResource("2_w2cnx")
+name = "Gold Ore"
+description = "A raw chunk of gold. It's pretty but nothing special."
+icon = ExtResource("1_sb1er")
+max_stack = 64
+metadata/_custom_type_script = "uid://rvb78wkar5hy"

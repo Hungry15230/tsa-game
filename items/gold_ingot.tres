@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://blhvagila0tmo"]
+
+[ext_resource type="Texture2D" uid="uid://brwj355bwmlm4" path="res://images/items/Goldingot.png" id="1_dl4gr"]
+[ext_resource type="Script" uid="uid://rvb78wkar5hy" path="res://scripts/item_data.gd" id="2_ijbg5"]
+
+[resource]
+script = ExtResource("2_ijbg5")
+name = "Gold Ingot"
+description = "A refined bar of gold. Its innate luster makes you loose focus."
+icon = ExtResource("1_dl4gr")
+max_stack = 64
+metadata/_custom_type_script = "uid://rvb78wkar5hy"

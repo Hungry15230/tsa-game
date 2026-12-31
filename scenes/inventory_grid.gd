@@ -2,7 +2,7 @@ extends PanelContainer
 
 const ITEM_SCENE := preload("res://scenes/inventory_item.tscn")
 
-@export var slot_count: int = 28
+@export var inventory_slots: Array[SlotData] = []
 @export var grid: GridContainer
 
 func _ready() -> void:
@@ -12,6 +12,7 @@ func create_empty_slots() -> void:
 	for child in grid.get_children():
 		child.queue_free()
 	
-	for i in slot_count:
+	for slot_data in inventory_slots:
 		var slot = ITEM_SCENE.instantiate()
 		grid.add_child(slot)
+		slot.set_slot_data(slot_data)
